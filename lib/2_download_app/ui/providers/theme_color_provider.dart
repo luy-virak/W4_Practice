@@ -11,4 +11,21 @@ enum ThemeColor {
   Color get backgroundColor => color.withAlpha(100);
 }
 
-ThemeColor currentThemeColor = ThemeColor.blue;
+/// Global theme state.
+///
+/// Using a [ChangeNotifier] allows every screen/widget to observe theme changes
+/// via [ListenableBuilder] (Observer pattern).
+class ThemeColorProvider extends ChangeNotifier {
+  ThemeColor _currentThemeColor = ThemeColor.blue;
+
+  ThemeColor get current => _currentThemeColor;
+
+  void setTheme(ThemeColor value) {
+    if (value == _currentThemeColor) return;
+    _currentThemeColor = value;
+    notifyListeners();
+  }
+}
+
+/// A single global instance (simple for this practice).
+final ThemeColorProvider themeColorProvider = ThemeColorProvider();
