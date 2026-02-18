@@ -11,16 +11,4 @@ enum ThemeColor {
   Color get backgroundColor => color.withAlpha(100);
 }
 
-class ThemeColorProvider extends ChangeNotifier {
-  ThemeColor _currentThemeColor = ThemeColor.blue;
-
-  ThemeColor get current => _currentThemeColor;
-
-  void setTheme(ThemeColor value) {
-    if (value == _currentThemeColor) return;
-    _currentThemeColor = value;
-    notifyListeners();
-  }
-}
-
-final ThemeColorProvider themeColorProvider = ThemeColorProvider();
+ThemeColor currentThemeColor = ThemeColor.blue;
